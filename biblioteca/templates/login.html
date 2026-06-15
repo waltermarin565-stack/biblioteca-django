@@ -1,0 +1,255 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Biblioteca.dev</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+
+    <style>
+
+        body{
+            margin:0;
+            padding:0;
+            min-height:100vh;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .login-container{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .login-card{
+            width:100%;
+            max-width:420px;
+            background:#ffffff;
+            border:none;
+            border-radius:20px;
+            overflow:hidden;
+            box-shadow:0 10px 35px rgba(0,0,0,0.3);
+            animation:fadeIn 0.8s ease;
+        }
+
+        .login-header{
+            background: linear-gradient(135deg, #4e54c8, #8f94fb);
+            padding:35px 20px;
+            text-align:center;
+            color:white;
+        }
+
+        .login-header img{
+            width:85px;
+            margin-bottom:15px;
+        }
+
+        .login-header h3{
+            margin:0;
+            font-weight:bold;
+        }
+
+        .login-header p{
+            margin-top:8px;
+            opacity:0.9;
+            font-size:14px;
+        }
+
+        .login-body{
+            padding:35px;
+        }
+
+        .form-group label{
+            font-weight:600;
+            color:#444;
+        }
+
+        .input-group-text{
+            background:#f1f3f6;
+            border:none;
+            color:#4e54c8;
+        }
+
+        .form-control{
+            border:none;
+            background:#f1f3f6;
+            height:48px;
+        }
+
+        .form-control:focus{
+            box-shadow:none;
+            background:#eef1f7;
+        }
+
+        .btn-login{
+            background: linear-gradient(135deg, #4e54c8, #8f94fb);
+            border:none;
+            height:48px;
+            border-radius:50px;
+            font-weight:bold;
+            font-size:16px;
+            transition:0.3s;
+        }
+
+        .btn-login:hover{
+            transform:translateY(-2px);
+            box-shadow:0 5px 15px rgba(78,84,200,0.4);
+        }
+
+        .register-link{
+            text-align:center;
+            margin-top:20px;
+            font-size:14px;
+        }
+
+        .register-link a{
+            color:#4e54c8;
+            font-weight:bold;
+            text-decoration:none;
+        }
+
+        .register-link a:hover{
+            text-decoration:underline;
+        }
+
+        .alert{
+            border-radius:10px;
+            font-size:14px;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(20px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="card login-card">
+
+        <div class="login-header">
+
+            <img src="{% static 'images/logo.png' %}" alt="Logo">
+
+            <h3>Biblioteca.dev</h3>
+
+            <p>Accede a tu biblioteca virtual</p>
+
+        </div>
+
+        <div class="login-body">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-danger alert-dismissible fade show">
+
+                        <i class="fa fa-exclamation-circle mr-2"></i>
+                        {{ message }}
+
+                        <button type="button" class="close" data-dismiss="alert">
+                            <span>&times;</span>
+                        </button>
+
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+
+                    <label>Usuario - Administrador</label>
+
+                    <div class="input-group">
+
+                        <div class="input-group-prepend">
+                            <span class="input-group-text">
+                                <i class="fa fa-user"></i>
+                            </span>
+                        </div>
+
+                        <input
+                            type="text"
+                            name="username"
+                            class="form-control"
+                            placeholder="Ingresa tu usuario"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Contraseña</label>
+
+                    <div class="input-group">
+
+                        <div class="input-group-prepend">
+                            <span class="input-group-text">
+                                <i class="fa fa-lock"></i>
+                            </span>
+                        </div>
+
+                        <input
+                            type="password"
+                            name="password"
+                            class="form-control"
+                            placeholder="Ingresa tu contraseña"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-login mt-4">
+
+                    <i class="fa fa-sign-in mr-2"></i>
+                    Iniciar sesión
+
+                </button>
+
+            </form>
+
+            <div class="register-link">
+
+                ¿No tienes cuenta?
+                <a href="{% url 'accounts:registro' %}">
+                    Regístrate aquí
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@2.2.4/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.4/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.min.js"></script>
+
+</body>
+</html>

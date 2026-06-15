@@ -1,0 +1,52 @@
+{% extends 'index.html' %}
+
+{% block titulo %} 
+    Biblioteca.dev | Detalle de Autor 
+{% endblock titulo %}
+
+{% block body %}
+
+<div class="card">
+    <div class="card-header">
+        <strong class="card-title">Detalle del Autor</strong>
+    </div>
+
+    <div class="table-stats order-table ov-h">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombres</th>
+                    <th>Apellidos</th>
+                    <th>Nacionalidad</th>
+                    <th>Descripción</th>
+                    <th>Estado</th>
+                    <th>Fecha</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ autor.id }}</td>
+                    <td>{{ autor.nombre }}</td>
+                    <td>{{ autor.apellidos }}</td>
+                    <td>{{ autor.nacionalidad }}</td>
+                    <td>{{ autor.descripcion }}</td>
+                    <td>
+                        {% if autor.estado %}
+                            Activo
+                        {% else %}
+                            Inactivo
+                        {% endif %}
+                    </td>
+                    <td>{{ autor.fecha_creacion }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card-footer">
+        <a href="{% url 'libro:listar_autor' %}" class="btn btn-secondary">Volver</a>
+    </div>
+</div>
+
+{% endblock body %}

@@ -1,0 +1,15 @@
+{% extends 'index.html' %}
+
+{% block titulo %}
+    Biblioteca.dev | Confirmación de Eliminación
+{% endblock titulo %}
+
+{% block body %}
+
+<form method="post">
+    {% csrf_token %}
+    <p><strong>¿Estás seguro de que deseas eliminar al libro "{{ object }}"?</strong></p>
+    <button type="submit" class="btn btn-danger">Confirmar</button>
+</form>
+
+{% endblock body %}

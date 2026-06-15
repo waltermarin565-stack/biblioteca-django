@@ -1,0 +1,2 @@
+# Este archivo se utiliza para registrar los modelos de la aplicación "libro" en el sitio de administración de Django,
+# permitiendo así la gestión de los datos relacionados con autores y libros a través de la interfaz administrativa.

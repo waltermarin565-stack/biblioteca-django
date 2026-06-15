@@ -1,0 +1,58 @@
+{% extends 'index.html' %}
+
+{% block titulo %}Listado de Categorías | Biblioteca.dev{% endblock titulo %}
+
+{% block body %}
+<div class="col-md-12">
+    <div class="card">
+        <div class="card-header">
+            <strong class="card-title">Listado de Categorías</strong>
+            {% if request.user.groups.first.name == 'Administrador' or request.user.groups.first.name == 'Bibliotecario' %}
+                <a href="{% url 'libro:crear_categoria' %}" class="btn btn-primary btn-sm float-right">
+                    <i class="fa fa-plus"></i> Registrar Categoría
+                </a>
+            {% endif %}
+        </div>
+        <div class="card-body">
+            <table class="table table-striped table-bordered">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        {% if request.user.groups.first.name == 'Administrador' or request.user.groups.first.name == 'Bibliotecario' %}
+                            <th>Acciones</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for categoria in categorias %}
+                    <tr>
+                        <td>{{ categoria.id }}</td>
+                        <td>{{ categoria.nombre }}</td>
+                        <td>{{ categoria.descripcion|default:"Sin descripción" }}</td>
+                        {% if request.user.groups.first.name == 'Administrador' or request.user.groups.first.name == 'Bibliotecario' %}
+                        <td>
+                            <a href="{% url 'libro:editar_categoria' categoria.id %}" class="btn btn-warning btn-sm">
+                                <i class="fa fa-edit"></i> Editar
+                            </a>
+                            <form method="POST" action="{% url 'libro:eliminar_categoria' categoria.id %}" style="display:inline;" onsubmit="return confirm('¿Estás seguro de eliminar esta categoría?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    <i class="fa fa-trash"></i> Eliminar
+                                </button>
+                            </form>
+                        </td>
+                        {% endif %}
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center">No hay categorías activas registradas.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock body %}

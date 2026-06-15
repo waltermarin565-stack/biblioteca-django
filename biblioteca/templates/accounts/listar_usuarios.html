@@ -1,0 +1,81 @@
+{% extends 'index.html' %}
+
+{% block titulo %}
+    Biblioteca.dev | Listado de Usuarios
+{% endblock titulo %}
+
+{% block body %}
+
+{% if object_list %}
+
+<div class="card">
+
+    <div class="card-header">
+        <strong>Listado de Usuarios</strong>
+    </div>
+
+    <table class="table">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Usuario</th>
+                <th>Email</th>
+                <th>Activo</th>
+                <th>Roles</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for usuario in object_list %}
+            <tr>
+                <td>{{ usuario.id }}</td>
+                <td>{{ usuario.username }}</td>
+                <td>{{ usuario.email }}</td>
+                <td>{{ usuario.is_active }}</td>
+
+                <td>
+                    {% for grupo in usuario.groups.all %}
+
+                        {% if grupo.name == 'Administrador' %}
+                            <span class="badge badge-danger">{{ grupo.name }}</span>
+
+                        {% elif grupo.name == 'Bibliotecario' %}
+                            <span class="badge badge-warning">{{ grupo.name }}</span>
+
+                        {% elif grupo.name == 'Lector' %}
+                            <span class="badge badge-success">{{ grupo.name }}</span>
+
+                        {% else %}
+                            <span class="badge badge-secondary">{{ grupo.name }}</span>
+                        {% endif %}
+
+                    {% empty %}
+                        <span class="text-muted">Sin rol</span>
+                    {% endfor %}
+                </td>
+
+                <td>
+                    <a href="{% url 'accounts:editar_usuario' usuario.id %}"
+                       class="btn btn-primary btn-sm">
+                        Editar
+                    </a>
+
+                    <a href="{% url 'accounts:eliminar_usuario' usuario.id %}"
+                       class="btn btn-danger btn-sm">
+                        Eliminar
+                    </a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+
+    </table>
+</div>
+
+{% else %}
+    <h1>No existen usuarios registrados</h1>
+{% endif %}
+
+{% endblock body %}
